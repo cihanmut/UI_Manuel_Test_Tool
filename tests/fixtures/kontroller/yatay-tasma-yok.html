@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Yatay taşma yok</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    .kaydirilan { overflow-x: auto; max-width: 100%; }
+    .kaydirilan table { width: 2000px; border-collapse: collapse; }
+    .kaydirma { overflow-x: scroll; width: 600px; }
+    .kaydirma div { width: 1800px; }
+    .gizli { display: none; width: 3000px; }
+    .gorunmez { visibility: hidden; width: 3000px; height: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Saatlik veriler</h1>
+  <!-- Hariç: kendi içinde kaydırılan tablo (overflow-x: auto) -->
+  <div class="kaydirilan">
+    <table><tr><th>Saat</th><th>PTF (TL/MWh)</th></tr><tr><td>00:00</td><td>3.400,00</td></tr></table>
+  </div>
+  <!-- Hariç: overflow-x: scroll kap -->
+  <div class="kaydirma"><div>Kaydırılan geniş içerik</div></div>
+  <!-- Hariç: görünmeyenler -->
+  <div class="gizli">display: none</div>
+  <div class="gorunmez">visibility: hidden</div>
+  <p>Ekrana sığan normal içerik.</p>
+</body>
+</html>

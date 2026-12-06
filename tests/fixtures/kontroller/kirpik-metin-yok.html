@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kırpılmış metin yok</title>
+  <style>
+    body { font-family: sans-serif; }
+    .kirp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 300px; }
+    .kaydirici { overflow: hidden; width: 300px; white-space: nowrap; }
+    .kaydirici .kart { display: inline-block; width: 250px; }
+    .kap { overflow: hidden; width: 300px; }
+    .kap .icerik { width: 600px; }
+    .gizli { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Sığan ellipsis'li metin -->
+  <div class="kirp">Kısa başlık</div>
+  <!-- overflow:hidden kaydırıcı: kartlar blok kutu, metin değil -->
+  <div class="kaydirici"><div class="kart">Kart 1</div><div class="kart">Kart 2</div></div>
+  <!-- overflow:hidden kart kabı: blok çocuklu -->
+  <div class="kap"><div class="icerik">Geniş blok içerik</div></div>
+  <!-- Görünmez kırpık metin -->
+  <div class="gizli"><div class="kirp" style="width:40px">Görünmeyen uzun kırpık metin</div></div>
+  <!-- Sığan SVG etiketi -->
+  <svg width="300" height="60"><g><text x="10" y="30">Saatlik PTF</text></g></svg>
+</body>
+</html>

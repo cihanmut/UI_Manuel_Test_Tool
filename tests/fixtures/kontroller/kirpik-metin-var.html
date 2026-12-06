@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kırpılmış metin var</title>
+  <style>
+    body { font-family: sans-serif; }
+    table { table-layout: fixed; width: 420px; border-collapse: collapse; }
+    th, td { width: 140px; border: 1px solid #ccc; }
+    .kirp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #hucre { width: 80px; white-space: nowrap; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <table id="veri">
+    <thead>
+      <tr>
+        <th class="kirp" id="baslik">Toplam Ticaret Hacmi Uzlaştırma Dönemi (MWh)</th>
+        <th class="kirp" id="ipuclu" title="Gün Öncesi Piyasa Takas Fiyatı (TL/MWh)">Gün Öncesi Piyasa Takas Fiyatı (TL/MWh)</th>
+        <th>Saat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="kirp">Trakya bölgesi uzun katılımcı adı A.Ş. 1</td><td>3.400,00</td><td>00:00</td></tr>
+      <tr><td class="kirp">Trakya bölgesi uzun katılımcı adı A.Ş. 2</td><td>3.400,00</td><td>01:00</td></tr>
+      <tr><td class="kirp">Trakya bölgesi uzun katılımcı adı A.Ş. 3</td><td>3.400,00</td><td>02:00</td></tr>
+      <tr><td class="kirp">Trakya bölgesi uzun katılımcı adı A.Ş. 4</td><td>3.400,00</td><td>03:00</td></tr>
+      <tr><td class="kirp">Trakya bölgesi uzun katılımcı adı A.Ş. 5</td><td>3.400,00</td><td>04:00</td></tr>
+    </tbody>
+  </table>
+  <div id="hucre"><span>Satır içi</span> <b>uzun açıklama metni</b></div>
+  <div id="grafik">
+    <svg width="300" height="120">
+      <g class="eksen">
+        <text id="kisa-etiket" x="10" y="20">Gün Öncesi Fiy…</text>
+        <text id="tasan-etiket" x="220" y="60">Dengeleme Güç Piyasası</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

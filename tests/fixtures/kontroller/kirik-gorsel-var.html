@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kırık görsel - var</title>
+<style>
+  @font-face { font-family: "Ikonlar"; src: url("yok-ikon.woff2") format("woff2"); }
+  .ikon::before { font-family: "Ikonlar"; content: "\e900"; }
+</style>
+</head>
+<body>
+  <h1>Kırık görseller</h1>
+  <p><img id="kirik" src="yok.png" alt="Fiyat grafiği" width="120" height="60"></p>
+  <!-- 200 dönüyor ama görsel değil -->
+  <p><img id="bozuk-icerik" src="kirik-gorsel-yok.html" alt="Logo" width="80" height="40"></p>
+  <ul id="liste">
+    <li><img src="eksik-bayrak.png" alt="Bayrak" width="16" height="16"> Türkiye</li>
+    <li><img src="eksik-bayrak.png" alt="Bayrak" width="16" height="16"> Almanya</li>
+    <li><img src="eksik-bayrak.png" alt="Bayrak" width="16" height="16"> Fransa</li>
+  </ul>
+  <!-- alt="" ve boyutsuz: çizilmez, kutusu sıfır -->
+  <p><img id="susleme" src="yok-susleme.png" alt=""></p>
+  <p><i id="ikon-ara" class="ikon"></i> Ara <i class="ikon"></i> Kaydet</p>
+</body>
+</html>

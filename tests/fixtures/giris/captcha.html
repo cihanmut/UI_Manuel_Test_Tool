@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Giriş (doğrulama)</title></head>
+<body>
+  <h1>Giriş</h1>
+  <form method="post" action="/giris/gonder">
+    <input name="k">
+    <input type="password" name="s">
+    <!-- CAPTCHA kutusu: otomatik giriş yapılamaz, elle giriş istenir. -->
+    <div class="g-recaptcha" style="width: 300px; height: 74px; border: 1px solid #ccc">Ben robot değilim</div>
+    <input type="hidden" name="next" id="next">
+    <button type="submit">Giriş</button>
+  </form>
+  <script>
+    document.getElementById('next').value = new URLSearchParams(location.search).get('next') || '/giris/korumali.html';
+  </script>
+</body>
+</html>

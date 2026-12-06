@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Giriş</title></head>
+<body>
+  <h1>Giriş</h1>
+  <p id="hata" hidden>Kullanıcı adı ya da şifre hatalı.</p>
+  <!-- Etiketsiz alanlar: kullanıcı adı alanı şifre alanından önceki metin alanı olarak bulunmalı. -->
+  <form method="post" action="/giris/gonder">
+    <input type="search" name="ara" placeholder="Ara">
+    <div><input name="k" autocomplete="username"></div>
+    <div><input type="password" name="s" autocomplete="current-password"></div>
+    <input type="hidden" name="next" id="next">
+    <button type="submit">Giriş</button>
+  </form>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('next').value = params.get('next') || '/giris/korumali.html';
+    document.getElementById('hata').hidden = params.get('hata') !== '1';
+  </script>
+</body>
+</html>

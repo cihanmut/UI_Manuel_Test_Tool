@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Ön adım</title></head>
+<body>
+  <div role="tablist">
+    <button role="tab" id="tablo-sekme" onclick="fetch('/runner/isaret?sekme=tablo')">Tablo</button>
+    <button role="tab" id="grafik-sekme" onclick="fetch('/runner/isaret?sekme=grafik')">Grafik</button>
+  </div>
+  <select id="bolge" onchange="fetch('/runner/isaret?bolge=' + encodeURIComponent(this.value))">
+    <option value="">Seçiniz</option>
+    <option value="Trakya">Trakya</option>
+  </select>
+  <!-- Ön adımlar sunucuya işaret isteği atar; test bu istekleri okur. -->
+</body>
+</html>

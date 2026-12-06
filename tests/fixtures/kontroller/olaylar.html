@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Sayfa olayları</title></head>
+<body>
+  <h1>Hata üreten sayfa</h1>
+  <!-- 404 yanıtı -->
+  <img src="/kontroller/yok.png" alt="olmayan görsel">
+  <script>
+    console.error('deneme konsol hatası');
+    console.log('bu bir hata değil');
+    // Hiç yanıt alamayan istek (kapalı port)
+    fetch('http://127.0.0.1:9/kapali').catch(() => undefined);
+    setTimeout(() => { throw new Error('deneme yakalanmamış hata'); }, 0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Geç hazır</title></head>
+<body>
+  <div class="spinner" id="yukleniyor">Yükleniyor…</div>
+  <main id="icerik"></main>
+  <script>
+    // Tek sayfalık uygulama gibi: içerik ve hazır işareti 1 sn sonra gelir, gösterge kaybolur.
+    setTimeout(() => {
+      document.getElementById('icerik').innerHTML = '<table><tbody><tr id="hazir"><td>3.400,00</td></tr></tbody></table>';
+      document.getElementById('yukleniyor').remove();
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Sessiz hatalar</title></head>
+<body>
+  <h1>Sessiz hata üreten sayfa</h1>
+  <!-- 404 yanıtı -->
+  <img src="/kontroller/yok.png" alt="olmayan görsel">
+  <script>
+    // Aynı konsol hatası iki kez: tek bulgu (tekrar 2)
+    console.error('sessiz konsol hatası');
+    console.error('sessiz konsol hatası');
+    // Sadece sorgusu farklı iki istek aynı 404 adrese: tek bulgu
+    fetch('/kontroller/yok.json?_=1').catch(() => undefined);
+    fetch('/kontroller/yok.json?_=2').catch(() => undefined);
+    // Hiç yanıt alamayan istek (kapalı port)
+    fetch('http://127.0.0.1:9/kapali').catch(() => undefined);
+    setTimeout(() => { throw new Error('sessiz yakalanmamış hata'); }, 0);
+  </script>
+</body>
+</html>

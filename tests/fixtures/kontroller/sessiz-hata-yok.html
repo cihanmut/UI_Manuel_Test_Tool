@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Sessiz hata yok</title>
+</head>
+<body>
+  <!-- Sunucuda yok, 404 döner: varsayılan yok_sayilacak_hatalar (favicon.ico) ile elenir -->
+  <img src="/favicon.ico" alt="" width="1" height="1">
+  <h1>Temiz sayfa</h1>
+  <script>
+    console.log('bilgi mesajı');
+    console.warn('uyarı mesajı');
+    try { throw new Error('yakalanan hata'); } catch (error) { void error; }
+    // İptal edilen istek (net::ERR_ABORTED): hata sayılmaz
+    const controller = new AbortController();
+    fetch('/kontroller/yavas.json', { signal: controller.signal }).catch(() => undefined);
+    controller.abort();
+  </script>
+</body>
+</html>

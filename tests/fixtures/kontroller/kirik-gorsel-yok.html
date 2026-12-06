@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kırık görsel - yok</title>
+<style>
+  /* İlk kaynak 404, yedek kaynak çalışıyor: durum loaded */
+  @font-face { font-family: "Yedekli"; src: url("yok-yedekli.woff2") format("woff2"), local("Arial"), local("Helvetica"); }
+  /* Tanımlı ama hiçbir öğe kullanmıyor: hiç yüklenmez */
+  @font-face { font-family: "Kullanilmayan"; src: url("yok-kullanilmayan.woff2") format("woff2"); }
+  .yedekli { font-family: "Yedekli", sans-serif; }
+  #serit { overflow-x: auto; width: 300px; white-space: nowrap; }
+  #bosluk { height: 4000px; }
+</style>
+</head>
+<body>
+  <h1>Sağlam görseller</h1>
+  <p><img id="saglam" src="gorsel.svg" alt="Sağlam"></p>
+  <!-- Sıfır boyutlu geçerli SVG (izleme pikseli gibi): naturalWidth 0, ama decode başarılı -->
+  <p><img id="sifir" src="gorsel-sifir.svg" alt="Sıfır boyutlu"></p>
+  <p class="yedekli">Yedek yazı tipiyle görünen metin</p>
+  <!-- JS ile yüklenen lazy görsel: src yok -->
+  <p><img id="js-lazy" data-src="yok-js-lazy.png" alt="Sonra yüklenecek" width="40" height="20"></p>
+  <!-- Gizli kırık görseller -->
+  <img id="gizli-none" src="yok-gizli1.png" alt="Gizli" style="display: none">
+  <img id="gizli-hidden" src="yok-gizli2.png" alt="Gizli" width="40" height="20" style="visibility: hidden">
+  <img id="gizli-opak" src="yok-gizli3.png" alt="Gizli" width="40" height="20" style="opacity: 0">
+  <!-- Kendi içinde kaydırılan şeridin çok sağında: hiç tetiklenmeyen lazy görsel -->
+  <div id="serit"><span style="display: inline-block; width: 20000px"></span><img id="tetiklenmeyen" loading="lazy" src="yok-lazy.png" alt="Şerit" width="40" height="20"></div>
+  <div id="bosluk"></div>
+  <!-- Sayfanın altında: kaydırmayla yüklenen lazy görsel -->
+  <p><img id="alt-lazy" loading="lazy" src="gorsel.svg?alt" alt="Altta" width="40" height="20"></p>
+</body>
+</html>

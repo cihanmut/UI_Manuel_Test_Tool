@@ -1,0 +1,6 @@
+# ÖRNEK LİSTE: herkese açık bir test sitesi.
+# Satır biçimi: <adres> | ready: <seçici> | ekran: varsayilan ya da tumu | adim: buton "Ad" | bekle: <seçici>
+
+# Popup örneği (zincir): küçük modalı aç, kapat, büyük modalı aç. 4 ekran taranır:
+# sayfa › Small modal › Close › Large modal
+https://demoqa.com/modal-dialogs | ready: h1 | adim: buton "Small modal" | bekle: #example-modal-sizes-title-sm | adim: buton "Close" | adim: buton "Large modal" | bekle: #example-modal-sizes-title-lg

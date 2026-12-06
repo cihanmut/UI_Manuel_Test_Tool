@@ -1,0 +1,20 @@
+# ÖRNEK AYAR: Aracı denemek için herkese açık bir test sitesi kullanılıyor.
+# Şeffaflık Platformu'nun test adresi belli olunca 'ornek' ürününü silip 'seffaflik' ürününü ekleyin.
+
+urunler:
+  ornek:
+    # Bu sitenin ayrı bir canlı ortamı yok. Test ve canlı adresi aynı olamayacağı için
+    # canlıya var olmayan bir adres yazıldı. Bu ürün sadece test ortamında taranır.
+    canli: https://canli-adresi-yok.invalid
+    test: https://testpages.eviltester.com
+    giris:
+      # Bu site giriş istemez, ama sayfadaki formda bir şifre alanı var. Araç görünür şifre alanını
+      # "giriş sayfası" sayar. Bu yüzden şifre alanı seçicisi sitede olmayan bir öğeye yönlendirildi.
+      sifre_alani: "#bu-sitede-giris-yok"
+  ornek_popup:
+    # Popup'lı örnek site (sayfa içi adımları denemek için). Bunun da canlı ortamı yok.
+    canli: https://canli-adresi-yok-popup.invalid
+    test: https://demoqa.com
+
+# Biri yanlışlıkla 'denetle-canli' çalıştırırsa tarama başlamadan durur (çıkış kodu 4).
+engelli_adresler: ["canli-adresi-yok"]

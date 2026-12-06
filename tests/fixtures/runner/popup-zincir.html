@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Popup zinciri</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  #modal { display: none; position: absolute; top: 40px; left: 40px; background: #fff; border: 1px solid #999; padding: 16px; }
+  #modal.acik { display: block; }
+  /* 1. ekranın hatası: modaldaki tablo sayfayı yatay taşırıyor */
+  #modal-tablo { width: 2400px; background: #fee; }
+</style>
+</head>
+<body>
+  <!-- İP-22: ana sayfa temiz; "Detay" modalı açar (1. ekran, yatay taşma), "İlerle" 2. ekranı açar (kırık görsel). -->
+  <h1>Fiyat ekranı</h1>
+  <p>Ana sayfa içeriği.</p>
+  <button type="button" id="detay" onclick="setTimeout(() => document.getElementById('modal').classList.add('acik'), 300)">Detay</button>
+  <!-- Yazısında yasak kelime olan buton: seçiciyle hedeflense de tıklanmamalı -->
+  <button type="button" id="islem" onclick="fetch('/runner/isaret?kaydet=1')">Kaydet</button>
+
+  <div id="modal" role="dialog" aria-label="Fiyat detayı">
+    <h2>Fiyat detayı</h2>
+    <div id="modal-tablo">Geniş tablo</div>
+    <button type="button" id="ilerle" onclick="ilerle()">İlerle</button>
+    <section id="adim2"></section>
+  </div>
+
+  <script>
+    function ilerle() {
+      document.getElementById('modal-tablo').remove();
+      const img = document.createElement('img');
+      img.id = 'adim2-gorsel';
+      img.alt = 'Adım grafiği';
+      img.width = 120;
+      img.height = 60;
+      img.src = 'yok-adim2.png';
+      document.getElementById('adim2').append(img);
+    }
+  </script>
+</body>
+</html>
